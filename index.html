@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de metas de salud · Maipú</title>
+<meta name="description" content="Avance de las metas de salud de Maipú: PLADECO 2026-2030 y Plan de Salud Comunal 2027.">
+<meta property="og:title" content="Seguimiento de metas de salud · Maipú">
+<meta property="og:description" content="Avance de las metas del PLADECO 2026-2030 y del Plan de Salud Comunal 2027.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f2344">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f2344'/%3E%3Cpath d='M3 11h3v2H3z' fill='%23d6147a'/%3E%3Cpath d='M6.5 7h3v6h-3z' fill='%23efb02d'/%3E%3Cpath d='M10 3h3v10h-3z' fill='%233bb0b0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=20261216b">
+</head>
+<body>
+<a class="saltar" href="#lista">Ir a las metas</a>
+<header class="cab">
+  <div class="ancho">
+    <img src="logo.png" alt="Municipalidad de Maipú" width="76" height="74">
+    <div>
+      <h1>Seguimiento de metas de salud</h1>
+      <p>Dirección de Salud Municipal · Planificación y Control de Gestión</p>
+    </div>
+    <p class="corte">Datos al <b id="corte"></b></p>
+  </div>
+</header>
+<div class="franja" aria-hidden="true"><i></i><i></i><i></i></div>
+<main class="ancho">
+  <nav class="pest" id="pest" aria-label="Plan"></nav>
+  <section class="res" aria-label="Estado de las metas">
+    <div class="barra" id="barra" aria-hidden="true"></div>
+    <div class="estados" id="estados"></div>
+  </section>
+  <section class="filtros" aria-label="Filtros">
+    <input type="search" id="q" placeholder="Buscar meta, código o responsable" aria-label="Buscar">
+    <select id="comp" aria-label="Componente"></select>
+    <select id="unidad" aria-label="Responsable"></select>
+    <details id="inicio" class="multi"><summary></summary><div></div></details>
+    <select id="cierre" aria-label="Año de cierre"></select>
+    <select id="orden" aria-label="Orden"><option value="">Orden: componente</option><option value="inicio">Orden: inicio</option><option value="urgencia">Orden: urgencia</option></select>
+  </section>
+  <div class="cuenta"><span id="cuenta" aria-live="polite"></span><span><button type="button" id="limpiar" hidden>Limpiar filtros</button><button type="button" id="abrir">Abrir todas</button></span></div>
+  <div id="lista"></div>
+  <noscript>Este tablero necesita JavaScript para mostrar las metas.</noscript>
+</main>
+<footer class="pie">
+  <div class="ancho">
+    <details><summary>Cómo se lee</summary>
+      <p><b>Estado.</b> Por iniciar: su inicio previsto aún no llega. En plazo, en riesgo o atrasada: estado registrado por el equipo. “Por validar” indica que el equipo todavía no lo confirma.</p>
+      <p><b>Línea de tiempo.</b> Muestra desde el inicio previsto hasta el cierre, entre 2026 y 2030. La marca vertical es hoy.</p>
+      <p><b>Compartir.</b> La dirección guarda los filtros: al copiarla, otra persona ve la misma selección.</p>
+    </details>
+    <p>Fuentes: fichas SAL-1 a SAL-18 del PLADECO 2026-2030 y Tabla 115 del Plan de Salud Comunal 2027. <a href="https://github.com/jobmontecinos1/SEGUIMIENTO-PLADECO">Datos y cambios en GitHub</a> · <button type="button" id="csv">Descargar CSV</button></p>
+  </div>
+</footer>
+<script src="datos.js?v=20261216b"></script>
+<script src="app.js?v=20261216b"></script>
+</body>
+</html>
