@@ -1,4 +1,6 @@
-// DATOS DEL TABLERO. Contenido de las metas.
+// DATOS DEL TABLERO. Es el único archivo que se edita para actualizar.
+// Fechas: "AAAA-MM-DD". Semáforo: "En plazo", "En riesgo" o "Atrasada".
+// Al guardar, cambie también "corte".
 window.DATOS = {
   "corte": "2026-12-16",
   "metas": [
@@ -221,7 +223,7 @@ window.DATOS = {
       "fecha_inicio": "2026-07-01",
       "termino": "2027-12-31",
       "etapa": "En preparación",
-      "semaforo": "En plazo",
+      "semaforo": "En riesgo",
       "semaforo_validado": false,
       "avance": "En espera de la elaboración del reporte de avance de SECPLA.",
       "proximo": "Reunión con SECPLA para reporte del estado de avance de mejoras.",
@@ -239,7 +241,7 @@ window.DATOS = {
       "accion": "",
       "verificador_ficha": "Reporte de avance físico elaborado por SECPLA",
       "fuente": "Ficha SAL-8, PLADECO Maipú 2026-2030",
-      "actualizado": "2026-12-16",
+      "actualizado": "2026-12-15",
       "orden": 8
     },
     {
@@ -401,7 +403,7 @@ window.DATOS = {
       "fecha_inicio": "2026-07-01",
       "termino": "2029-12-31",
       "etapa": "Sin iniciar",
-      "semaforo": "En plazo",
+      "semaforo": "En riesgo",
       "semaforo_validado": false,
       "avance": "",
       "proximo": "",
@@ -419,7 +421,7 @@ window.DATOS = {
       "accion": "",
       "verificador_ficha": "Reporte de sistemas de implementacion según area",
       "fuente": "Ficha SAL-14, PLADECO Maipú 2026-2030",
-      "actualizado": "2026-12-16",
+      "actualizado": "2026-12-15",
       "orden": 14
     },
     {
@@ -1022,8 +1024,5 @@ window.DATOS = {
       "actualizado": "2026-11-27",
       "orden": 33
     }
-  ]
-};
-
   ]
 };
