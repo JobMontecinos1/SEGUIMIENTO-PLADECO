@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de metas de salud · Maipú</title>
+<meta name="description" content="Avance de las metas de salud de Maipú: PLADECO 2026-2030 y Plan de Salud Comunal 2027.">
+<meta property="og:title" content="Seguimiento de metas de salud · Maipú">
+<meta property="og:description" content="Avance de las metas del PLADECO 2026-2030 y del Plan de Salud Comunal 2027.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f2344">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f2344'/%3E%3Cpath d='M3 11h3v2H3z' fill='%23d6147a'/%3E%3Cpath d='M6.5 7h3v6h-3z' fill='%23efb02d'/%3E%3Cpath d='M10 3h3v10h-3z' fill='%233bb0b0'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#1f2344;--tinta:#1c2136;--gris:#59607a;--linea:#d6dae4;--fondo:#f6f7fa;--papel:#fff;--mag:#d6147a;--ama:#efb02d;--tur:#3bb0b0;--ok:#1b7f4d;--riesgo:#a65f00;--mal:#b42318;--idle:#6b7389;--coral:#a8431f;--coral-f:#fdf1ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.5 "Arial Nova",Arial,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #2459c4;outline-offset:2px}
+.ancho{max-width:1120px;margin:0 auto;padding:0 20px}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.cab{background:var(--navy);color:#fff}
+.cab .ancho{display:flex;align-items:center;gap:18px;padding-top:18px;padding-bottom:18px}
+.cab img{flex:none}
+.cab h1{margin:0;font-size:28px;line-height:1.15;text-wrap:balance}
+.cab p{margin:4px 0 0;color:#d5d9ea}
+.cab .corte{margin:0 0 0 auto;white-space:nowrap}.cab .corte b{color:#fff}
+.franja{display:grid;grid-template-columns:2fr 3fr 5fr;height:6px}
+.franja i:nth-child(1){background:var(--mag)}.franja i:nth-child(2){background:var(--ama)}.franja i:nth-child(3){background:var(--tur)}
+.pest{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin-top:16px;overflow-x:auto}
+.pest button{border:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+.pest button[aria-pressed=true]{border-color:var(--mag);font-weight:700}
+.pest span{display:inline-block;margin-left:6px;padding:0 8px;border-radius:10px;background:#e4e7ef;font-size:13px;font-weight:400}
+.res{margin-top:20px}
+.barra{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:#e4e7ef}
+.barra i{display:block}
+.estados{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.estados button{display:flex;align-items:center;gap:8px;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:7px 12px}
+.estados button b{font-size:18px;font-variant-numeric:tabular-nums}
+.estados button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.estados button.hueco::before{background:none;border:2px solid var(--c)}
+.estados button:hover,.filtros select:hover{border-color:#9aa2b8}
+.estados button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filtros>*{height:38px;border:1px solid var(--linea);border-radius:6px;background:var(--papel);padding:0 10px;flex:1 1 150px;min-width:0}
+.filtros input{flex:2 1 260px}
+.filtros .on{border-color:var(--navy);font-weight:700}
+.multi{position:relative;padding:0!important}
+.multi summary{list-style:none;cursor:pointer;line-height:36px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.multi summary::-webkit-details-marker{display:none}.multi summary::after{content:"▾";float:right;font-weight:400}
+.multi div{position:absolute;z-index:5;top:42px;left:0;min-width:100%;background:#fff;border:1px solid var(--linea);border-radius:6px;box-shadow:0 8px 24px rgba(31,35,68,.16);padding:6px;font-weight:400}
+.multi label{display:flex;gap:8px;align-items:center;padding:6px 8px;white-space:nowrap;cursor:pointer}
+.cuenta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:var(--gris);min-height:30px}
+.cuenta button,.pie button,.copiar{border:0;background:none;color:#2459c4;padding:4px 0;margin-left:16px;text-decoration:underline;text-underline-offset:3px}
+.pie button{margin-left:0}
+.grupo{margin-top:22px}
+.grupo h2{margin:0 0 8px;font-size:17px}
+.grupo h2 small{font-size:14px;font-weight:400;color:var(--gris);margin-left:6px}
+.caja{border:1px solid var(--linea);border-radius:8px;background:var(--papel);overflow:hidden}
+.meta+.meta{border-top:1px solid var(--linea)}
+.meta>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 190px 118px 14px;gap:16px;align-items:start;padding:13px 16px}
+.meta>summary::-webkit-details-marker{display:none}
+.meta>summary:hover{background:#f9fafc}
+.meta>summary::after{content:"";width:8px;height:8px;margin-top:6px;border:solid var(--gris);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.meta[open]>summary::after{transform:rotate(225deg);margin-top:10px}
+.cod{color:var(--gris);font-size:14px;line-height:22px;font-variant-numeric:tabular-nums}
+.tit{font-weight:700;display:block;line-height:22px}
+.sub{display:block;font-size:14px;color:var(--gris)}
+.sub.paso{color:var(--tinta)}
+.linea{display:block;position:relative;height:8px;margin-top:7px;border-radius:4px;background:#e4e7ef}
+.linea i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--navy)}
+.linea u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mag)}
+.fechas{display:block;margin-top:5px;font-size:13px;color:var(--gris)}
+.est{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--c);line-height:22px;white-space:nowrap}
+.est::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.val{display:block;font-size:13px;color:var(--gris)}
+.det{padding:4px 16px 18px 96px}
+.det .paso2{background:var(--coral-f);border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.det .paso2 b{color:var(--coral)}
+.det dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}
+.det dt{font-weight:700;font-size:14px}.det dd{margin:0;max-width:72ch}
+.det dd p{margin:0 0 8px}.det dd p:last-child{margin:0}
+.det .fte{color:var(--gris);font-size:13px;margin:14px 0 0}
+.vacio{padding:32px;text-align:center;border:1px dashed var(--linea);border-radius:8px;color:var(--gris)}
+.pie{margin-top:40px;border-top:1px solid var(--linea);color:var(--gris);font-size:14px}
+.pie .ancho{padding-top:16px;padding-bottom:28px}.pie summary{cursor:pointer;color:var(--tinta);font-weight:700}
+.pie p{max-width:80ch}.pie a{color:#2459c4}
+@media (max-width:760px){
+ .ancho{padding:0 14px}.cab .ancho{flex-wrap:wrap;gap:12px}.cab img{width:52px;height:auto}.cab .ancho>div{flex:1;min-width:0}.cab h1{font-size:21px}.cab p{font-size:13px}.cab .corte{flex-basis:100%;margin:0}
+ .filtros>*{flex:1 1 45%}.filtros input{flex-basis:100%}
+ .estados button{flex:1 1 45%}
+ .meta>summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px}
+ .meta>summary::after{display:none}
+ .cod{grid-row:1}.estc{grid-row:1;grid-column:2;text-align:right}.txt,.tmp{grid-column:1/-1}
+ .det{padding:2px 14px 16px}.det dl{grid-template-columns:1fr;gap:2px}.det dd{margin-bottom:10px}
+}
+@media print{.filtros,.cuenta button,.pest,.pie,.copiar{display:none!important}body{background:#fff}.meta{break-inside:avoid}.cab,.franja i,.linea i,.linea,.barra i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.estados button{text-align:left}.estados button::before{flex:none}
+.filtros #orden{flex-basis:178px}
+/* Textos justificados, con corte de palabras para evitar espacios grandes */
+body{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+h1,h2,.cab p,button,summary .cod,.est,.val,.fechas{hyphens:manual;-webkit-hyphens:manual}
+.det dd,.pie p{max-width:none}
+.vacio{text-align:center}
+.act{display:block;margin-top:6px;background:var(--navy);color:#fff;border:0;border-radius:6px;padding:5px 12px;font-size:14px}
+.act:hover{background:#333963}
+dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 32px);border:0;border-top:6px solid var(--mag);border-radius:8px;padding:20px 24px;color:var(--tinta);box-shadow:0 20px 60px rgba(31,35,68,.35)}
+dialog::backdrop{background:rgba(31,35,68,.5)}
+dialog h2{margin:0 0 12px;font-size:19px;text-align:left}
+dialog label{display:block;font-weight:700;font-size:14px;margin-top:12px;text-align:left}
+dialog label>input,dialog label>select,dialog textarea{display:block;width:100%;margin-top:4px;border:1px solid #aab1c4;border-radius:6px;padding:8px 10px;font-weight:400;font-size:15px;background:#fff}
+dialog textarea{resize:vertical}
+dialog .chk{display:flex;gap:8px;align-items:center;font-weight:400}dialog .chk input{width:18px;height:18px;margin:0;flex:none}
+dialog .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog li{margin-bottom:6px}dialog a{color:#2459c4}
+.nota{font-size:13px;color:var(--gris);margin:10px 0 0}
+.aviso{background:#fdeceb;color:var(--mal);border-radius:6px;padding:9px 12px;margin:12px 0 0}
+.bot{display:flex;gap:10px;margin-top:18px}
+.bot button{border:1px solid var(--linea);background:#fff;border-radius:6px;padding:8px 18px}
+.bot .pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}.bot button:disabled{opacity:.6}
+.listo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);margin:0;background:var(--navy);color:#fff;border-radius:6px;padding:11px 18px;max-width:calc(100vw - 24px);text-align:left;z-index:9}
+dialog textarea,dialog input,dialog select{font-family:inherit}
+/* Código de la medida */
+.meta>summary{grid-template-columns:82px minmax(0,1fr) 190px 118px 14px}
+.cod{align-self:center;justify-self:stretch;background:var(--navy);color:#fff;font-weight:700;font-size:16px;line-height:1;text-align:center;border-radius:6px;padding:11px 4px;white-space:nowrap}
+.det{padding-left:114px}
+@media (max-width:760px){.meta>summary{grid-template-columns:minmax(0,1fr) auto}.cod{justify-self:start;align-self:start;padding:8px 12px}.det{padding-left:14px}}
+/* Titular */
+.cab .ancho{padding-top:24px;padding-bottom:24px}
+.cab h1{font-size:42px;line-height:1.08;text-transform:uppercase;text-align:left}
+.cab p{font-size:17px;text-align:left}
+.cab img{width:96px;height:auto}
+@media (max-width:1000px){.cab h1{font-size:34px}}
+@media (max-width:760px){.cab h1{font-size:26px}.cab p{font-size:14px}.cab img{width:64px}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#lista">Ir a las metas</a>
+<header class="cab">
+  <div class="ancho">
+    <img src="logo.png" alt="Municipalidad de Maipú" width="76" height="74">
+    <div>
+      <h1>Seguimiento de metas de salud</h1>
+      <p>Dirección de Salud Municipal · Planificación y Control de Gestión</p>
+    </div>
+    <p class="corte">Datos al <b id="corte"></b></p>
+  </div>
+</header>
+<div class="franja" aria-hidden="true"><i></i><i></i><i></i></div>
+<main class="ancho">
+  <nav class="pest" id="pest" aria-label="Plan"></nav>
+  <section class="res" aria-label="Estado de las metas">
+    <div class="barra" id="barra" aria-hidden="true"></div>
+    <div class="estados" id="estados"></div>
+  </section>
+  <section class="filtros" aria-label="Filtros">
+    <input type="search" id="q" placeholder="Buscar meta, código o responsable" aria-label="Buscar">
+    <select id="comp" aria-label="Componente"></select>
+    <select id="unidad" aria-label="Responsable"></select>
+    <details id="inicio" class="multi"><summary></summary><div></div></details>
+    <select id="cierre" aria-label="Año de cierre"></select>
+    <select id="orden" aria-label="Orden"><option value="">Orden: componente</option><option value="inicio">Orden: inicio</option><option value="urgencia">Orden: urgencia</option></select>
+  </section>
+  <div class="cuenta"><span id="cuenta" aria-live="polite"></span><span><button type="button" id="limpiar" hidden>Limpiar filtros</button><button type="button" id="abrir">Abrir todas</button><button type="button" id="modo">Editar metas</button></span></div>
+  <div id="lista"></div>
+  <noscript>Este tablero necesita JavaScript para mostrar las metas.</noscript>
+</main>
+<footer class="pie">
+  <div class="ancho">
+    <details><summary>Cómo se lee</summary>
+      <p><b>Estado.</b> Por iniciar: su inicio previsto aún no llega. En plazo, en riesgo o atrasada: estado registrado por el equipo. “Por validar” indica que el equipo todavía no lo confirma.</p>
+      <p><b>Línea de tiempo.</b> Muestra desde el inicio previsto hasta el cierre, entre 2026 y 2030. La marca vertical es hoy.</p>
+      <p><b>Compartir.</b> La dirección guarda los filtros: al copiarla, otra persona ve la misma selección.</p>
+    </details>
+    <p>Fuentes: fichas SAL-1 a SAL-18 del PLADECO 2026-2030 y Tabla 115 del Plan de Salud Comunal 2027. <a href="https://github.com/jobmontecinos1/SEGUIMIENTO-PLADECO">Datos y cambios en GitHub</a> · <button type="button" id="csv">Descargar CSV</button></p>
+  </div>
+</footer>
+<dialog id="conectar" aria-labelledby="c-t">
+  <form method="dialog" id="c-f">
+    <h2 id="c-t">Conectar para editar</h2>
+    <p>Necesita una clave de GitHub que solo sirva para este repositorio. Se crea una vez.</p>
+    <ol>
+      <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la página de claves de GitHub</a>.</li>
+      <li>En <b>Repository access</b>, elija <b>Only select repositories</b> y marque <b>SEGUIMIENTO-PLADECO</b>.</li>
+      <li>En <b>Permissions</b>, agregue <b>Contents</b> con acceso <b>Read and write</b>.</li>
+      <li>Genere la clave, cópiela y péguela aquí.</li>
+    </ol>
+    <label>Clave de GitHub<input type="password" id="c-k" autocomplete="off" required></label>
+    <label class="chk"><input type="checkbox" id="c-r"> Recordar en este computador (no lo marque en uno compartido)</label>
+    <p class="aviso" id="c-e" role="alert" hidden></p>
+    <div class="bot"><button type="submit" class="pri" id="c-s">Conectar</button><button type="button" data-cerrar>Cancelar</button></div>
+  </form>
+</dialog>
+<dialog id="editor" aria-labelledby="e-t">
+  <form method="dialog" id="e-f">
+    <h2 id="e-t"></h2>
+    <div class="dos">
+      <label>Semáforo<select id="e-sem"><option>En plazo</option><option>En riesgo</option><option>Atrasada</option></select></label>
+      <label>Etapa<select id="e-eta"><option>Sin iniciar</option><option>En preparación</option><option>En ejecución</option><option>Completada</option></select></label>
+    </div>
+    <p class="nota" id="e-n" hidden></p>
+    <label>Estado de avance<textarea id="e-ava" rows="3"></textarea></label>
+    <label>Próximo paso<textarea id="e-pro" rows="2"></textarea></label>
+    <label>Fecha del próximo paso<input type="date" id="e-fec" min="2026-01-01" max="2031-12-31"></label>
+    <label class="chk"><input type="checkbox" id="e-val"> Semáforo validado por el equipo</label>
+    <p class="nota">Lo que escriba queda público. No incluya nombres ni licitaciones en curso.</p>
+    <p class="aviso" id="e-e" role="alert" hidden></p>
+    <div class="bot"><button type="submit" class="pri" id="e-s">Guardar</button><button type="button" data-cerrar>Cancelar</button></div>
+  </form>
+</dialog>
+<p class="listo" id="listo" role="status" hidden></p>
+<script src="datos.js"></script>
+<script>
+// Tablero. Lee datos.js; la edición está en editar.js.
+(function () {
+  'use strict';
+  var M = window.DATOS.metas, $ = function (id) { return document.getElementById(id); };
+  var PLAD = 'PLADECO 2026-2030';
+  var PLANES = [['', 'Todas'], ['pladeco', 'PLADECO 2026-2030'], ['salud', 'Plan de Salud 2027']];
+  var COMP = { C1: 'Cobertura y acceso equitativo', C2: 'Dispositivos e infraestructura', C3: 'Experiencia usuaria y buen trato', C4: 'Gestión interna', C5: 'Promoción y prevención' };
+  var COLOR = { 'En plazo': 'var(--ok)', 'En riesgo': 'var(--riesgo)', 'Atrasada': 'var(--mal)', 'Por iniciar': 'var(--idle)', 'Completada': 'var(--navy)' };
+  var CLAVES = ['plan', 'estado', 'q', 'comp', 'unidad', 'inicio', 'cierre', 'orden', 'meta'];
+  var f = {}, abiertas = {}, T = window.TABLERO = { puedeEditar: false, fecha: fecha };
+  var d0 = new Date(), dos = function (n) { return String(n).padStart(2, '0'); };
+  var HOY = d0.getFullYear() + '-' + dos(d0.getMonth() + 1) + '-' + dos(d0.getDate());
+
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function fecha(s) { return s ? s.split('-').reverse().join('-') : ''; }
+  function sem(s) { return s.slice(0, 4) + '-' + (+s.slice(5, 7) <= 6 ? 1 : 2); }
+  function semTxt(k) { return (k[5] === '1' ? 'I' : 'II') + ' sem. ' + k.slice(0, 4); }
+  function estado(m) { return m.etapa === 'Completada' ? 'Completada' : m.fecha_inicio > HOY ? 'Por iniciar' : m.semaforo; }
+  function sinPaso(m) { return m.etapa !== 'Completada' && m.fecha_inicio <= HOY && !m.fecha_proximo; }
+  function atencion(m) { var e = estado(m); return e === 'En riesgo' || e === 'Atrasada'; }
+  function comp(m) { return m.componente.slice(0, 2); }
+  var ESTADOS = [
+    ['plazo', 'En plazo', 'var(--ok)', function (m) { return estado(m) === 'En plazo'; }],
+    ['atencion', 'Requieren atención', 'var(--riesgo)', atencion],
+    ['iniciar', 'Por iniciar', 'var(--idle)', function (m) { return estado(m) === 'Por iniciar'; }],
+    ['lista', 'Completadas', 'var(--navy)', function (m) { return estado(m) === 'Completada'; }],
+    ['sinpaso', 'Iniciadas sin fecha de próximo paso', 'var(--coral)', sinPaso]
+  ];
+
+  // La dirección guarda los filtros (funciona en GitHub Pages sin servidor)
+  function leer() { var p = new URLSearchParams(location.hash.slice(1)); CLAVES.forEach(function (k) { f[k] = p.get(k) || ''; }); if (f.meta) abiertas[f.meta] = true; }
+  function enlace(x) { var p = new URLSearchParams(); CLAVES.forEach(function (k) { if (x[k]) p.set(k, x[k]); }); return location.pathname + (p.toString() ? '#' + p : ''); }
+  function poner(k, v) { f[k] = v; f.meta = ''; try { history.replaceState(null, '', enlace(f)); } catch (e) {} pintar(); }
+
+  function pasa(m, salvo) {
+    var q = f.q.toLowerCase().trim(), e = ESTADOS.filter(function (x) { return x[0] === f.estado; })[0];
+    return (salvo === 'plan' || !f.plan || (f.plan === 'pladeco') === (m.cat === PLAD)) &&
+      (salvo || !e || e[3](m)) && (!f.comp || comp(m) === f.comp) && (!f.unidad || m.unidad === f.unidad) &&
+      (!f.cierre || m.termino.slice(0, 4) === f.cierre) && (!f.inicio || f.inicio.split(',').indexOf(sem(m.fecha_inicio)) >= 0) &&
+      (!q || [m.codigo, m.medida, m.unidad, m.avance, m.proximo, m.descripcion, m.objetivo].join(' ').toLowerCase().indexOf(q) >= 0);
+  }
+
+  function opciones(s, titulo, lista, v) {
+    s.replaceChildren(new Option(titulo, '')); lista.forEach(function (o) { s.add(new Option(o[1], o[0])); });
+    s.value = v; s.classList.toggle('on', !!v);
+  }
+  function unicos(fn) { return M.map(fn).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort(); }
+
+  function pos(s) { var a = new Date('2026-01-01'), b = new Date('2031-01-01'); return Math.max(0, Math.min(100, 100 * (new Date(s) - a) / (b - a))); }
+
+  function fila(m) {
+    var d = el('details', 'meta'), s = el('summary'), e = estado(m); d.id = m.codigo;
+    s.append(el('span', 'cod', m.codigo));
+    var t = el('span', 'txt'); t.append(el('span', 'tit', m.medida), el('span', 'sub', m.unidad));
+    if (m.proximo) t.append(el('span', 'sub paso', 'Próximo paso: ' + m.proximo.replace(/\.$/, '') + (m.fecha_proximo ? ' · ' + fecha(m.fecha_proximo) : '')));
+    var c = el('span', 'tmp'), l = el('span', 'linea'), i = el('i'), u = el('u');
+    i.style.left = pos(m.fecha_inicio) + '%'; i.style.right = (100 - pos(m.termino)) + '%'; u.style.left = pos(HOY) + '%'; l.append(i, u);
+    c.append(l, el('span', 'fechas', semTxt(sem(m.fecha_inicio)) + ' a dic. ' + m.termino.slice(0, 4)));
+    var p = el('span', 'estc'), q = el('span', 'est', e); q.style.setProperty('--c', COLOR[e]); p.append(q);
+    if (e !== 'Por iniciar' && e !== 'Completada' && m.semaforo_validado === false) p.append(el('span', 'val', 'Por validar'));
+    if (T.puedeEditar) {
+      var ed = el('button', 'act', 'Actualizar'); ed.type = 'button'; ed.setAttribute('aria-label', 'Actualizar ' + m.codigo);
+      ed.addEventListener('click', function (x) { x.preventDefault(); T.editar(m); }); p.append(ed);
+    }
+    s.append(t, c, p); d.append(s);
+    d.addEventListener('toggle', function () { abiertas[m.codigo] = d.open; if (d.open && d.children.length < 2) d.append(detalle(m)); });
+    if (abiertas[m.codigo]) { d.append(detalle(m)); d.open = true; }
+    return d;
+  }
+
+  function detalle(m) {
+    var b = el('div', 'det'), p = el('div', 'paso2'), dl = el('dl');
+    p.append(el('b', '', 'Estado de avance: '), m.avance || 'sin registro', m.avance && m.actualizado ? ' (al ' + fecha(m.actualizado) + ')' : ''); b.append(p);
+    function par(t, v) { if (!v) return; var dd = el('dd'); if (typeof v === 'string') dd.textContent = v; else dd.append.apply(dd, v); dl.append(el('dt', '', t), dd); }
+    par('Próximo paso', (m.proximo || 'Sin definir') + (m.proximo && !m.fecha_proximo ? ' Sin fecha.' : m.fecha_proximo ? ' Fecha: ' + fecha(m.fecha_proximo) + '.' : ''));
+    var ind = m.indicadores || [];
+    par(ind.length > 1 ? 'Indicadores' : 'Indicador', ind.map(function (x) { var y = el('p'); y.append(el('b', '', x.nombre)); if (x.formula) y.append(el('br'), 'Cálculo: ' + x.formula.replace(/\}\s*$/, '')); if (x.meta) y.append(el('br'), 'Meta: ' + x.meta); return y; }));
+    par('Línea base', m.linea_base == null || m.linea_base === '' ? 'No informada' : String(m.linea_base));
+    par('Descripción', m.descripcion); par('Objetivo', m.objetivo); par('Acción 2027', m.accion); par('Verificador', m.verificador_ficha);
+    b.append(dl);
+    var z = el('p', 'fte', m.fuente || ''), k = el('button', 'copiar', 'Copiar enlace'); k.type = 'button';
+    k.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#meta=' + m.codigo;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { k.textContent = 'Enlace copiado'; }, function () { window.prompt('Copie el enlace:', url); });
+    });
+    z.append(k); b.append(z); return b;
+  }
+
+  function urgencia(m) { var e = estado(m); return e === 'Atrasada' ? 0 : e === 'En riesgo' ? 1 : sinPaso(m) ? 2 : e === 'En plazo' ? 3 : e === 'Por iniciar' ? 4 : 5; }
+  function grupo(t, a) { var g = el('section', 'grupo'), h = el('h2', '', t), c = el('div', 'caja'); h.append(el('small', '', a.length + (a.length === 1 ? ' meta' : ' metas'))); a.forEach(function (m) { c.append(fila(m)); }); g.append(h, c); return g; }
+
+  function pintar() {
+    var base = M.filter(function (m) { return pasa(m, 'estado'); }), v = M.filter(function (m) { return pasa(m); });
+    $('pest').replaceChildren.apply($('pest'), PLANES.map(function (p) {
+      var n = M.filter(function (m) { return pasa(m, 'plan') && (!p[0] || (p[0] === 'pladeco') === (m.cat === PLAD)); }).length;
+      var b = el('button', '', p[1]); b.type = 'button'; b.append(el('span', '', n)); b.setAttribute('aria-pressed', f.plan === p[0]); b.onclick = function () { poner('plan', p[0]); }; return b;
+    }));
+    $('barra').replaceChildren(); $('estados').replaceChildren();
+    ESTADOS.forEach(function (e) {
+      var n = base.filter(e[3]).length; if (e[0] === 'lista' && !n) return;
+      if (e[0] !== 'sinpaso' && n) { var i = el('i'); i.style.cssText = 'flex:' + n + ';background:' + e[2]; $('barra').append(i); }
+      var b = el('button', e[0] === 'sinpaso' ? 'hueco' : ''); b.type = 'button'; b.style.setProperty('--c', e[2]); b.append(el('b', '', n), e[1]);
+      b.setAttribute('aria-pressed', f.estado === e[0]); b.onclick = function () { poner('estado', f.estado === e[0] ? '' : e[0]); }; $('estados').append(b);
+    });
+    opciones($('comp'), 'Componente', Object.keys(COMP).map(function (k) { return [k, k + ' ' + COMP[k]]; }), f.comp);
+    opciones($('unidad'), 'Responsable', unicos(function (m) { return m.unidad; }).map(function (x) { return [x, x]; }), f.unidad);
+    opciones($('cierre'), 'Cierre', unicos(function (m) { return m.termino.slice(0, 4); }).map(function (x) { return [x, 'Cierra en ' + x]; }), f.cierre);
+    $('orden').value = f.orden; if ($('q').value !== f.q) $('q').value = f.q;
+    var sel = f.inicio ? f.inicio.split(',') : [], mu = $('inicio');
+    mu.classList.toggle('on', !!sel.length); mu.querySelector('summary').textContent = sel.length ? (sel.length > 1 ? sel.length + ' semestres' : 'Inicia ' + semTxt(sel[0])) : 'Inicio';
+    mu.querySelector('div').replaceChildren.apply(mu.querySelector('div'), unicos(function (m) { return sem(m.fecha_inicio); }).map(function (k) {
+      var l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = sel.indexOf(k) >= 0;
+      c.onchange = function () { poner('inicio', (c.checked ? sel.concat(k) : sel.filter(function (x) { return x !== k; })).sort().join(',')); }; l.append(c, semTxt(k)); return l;
+    }));
+    $('cuenta').textContent = v.length === M.length ? M.length + ' metas' : v.length + ' de ' + M.length + ' metas';
+    $('limpiar').hidden = !['plan', 'estado', 'q', 'comp', 'unidad', 'inicio', 'cierre'].some(function (k) { return f[k]; });
+    $('abrir').textContent = v.length && v.every(function (m) { return abiertas[m.codigo]; }) ? 'Cerrar todas' : 'Abrir todas';
+    var L = $('lista'); L.replaceChildren();
+    if (!v.length) { L.append(el('p', 'vacio', 'Ninguna meta coincide. Quite un filtro para ver más.')); return; }
+    if (f.orden === 'urgencia') L.append(grupo('Por urgencia', v.slice().sort(function (a, b) { return urgencia(a) - urgencia(b) || a.termino.localeCompare(b.termino); })));
+    else if (f.orden === 'inicio') unicos(function (m) { return sem(m.fecha_inicio); }).forEach(function (k) { var a = v.filter(function (m) { return sem(m.fecha_inicio) === k; }); if (a.length) L.append(grupo('Inician en ' + semTxt(k), a)); });
+    else Object.keys(COMP).forEach(function (k) { var a = v.filter(function (m) { return comp(m) === k; }); if (a.length) L.append(grupo(COMP[k], a)); });
+  }
+
+  T.pintar = function (datos) { if (datos) { window.DATOS = datos; M = datos.metas; } $('corte').textContent = fecha(window.DATOS.corte); pintar(); };
+  $('corte').textContent = fecha(window.DATOS.corte);
+  ['comp', 'unidad', 'cierre', 'orden'].forEach(function (k) { $(k).onchange = function () { poner(k, $(k).value); }; });
+  $('q').oninput = function () { poner('q', $('q').value); };
+  $('limpiar').onclick = function () { CLAVES.forEach(function (k) { if (k !== 'orden') f[k] = ''; }); poner('q', ''); };
+  $('abrir').onclick = function () { var v = M.filter(function (m) { return pasa(m); }), a = !v.every(function (m) { return abiertas[m.codigo]; }); v.forEach(function (m) { abiertas[m.codigo] = a; }); pintar(); };
+  document.addEventListener('click', function (e) { if (!$('inicio').contains(e.target) && document.contains(e.target)) $('inicio').open = false; });
+  $('csv').onclick = function () {
+    var K = ['codigo', 'cat', 'componente', 'medida', 'unidad', 'fecha_inicio', 'termino', 'etapa', 'estado', 'avance', 'proximo', 'fecha_proximo', 'linea_base', 'actualizado'];
+    var c = function (x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; };
+    var t = [K.join(';')].concat(M.filter(function (m) { return pasa(m); }).map(function (m) { return K.map(function (k) { return c(k === 'estado' ? estado(m) : m[k]); }).join(';'); })).join('\r\n');
+    var a = el('a'); a.href = URL.createObjectURL(new Blob(['﻿' + t], { type: 'text/csv' })); a.download = 'metas_salud_maipu.csv'; a.click();
+  };
+  window.addEventListener('hashchange', function () { leer(); pintar(); ir(); });
+  function ir() { var x = f.meta && $(f.meta); if (x) x.scrollIntoView(); }
+  leer(); pintar(); ir();
+})();
+
+// Edición directa: guarda datos.js en el repositorio con la API de GitHub.
+// La clave queda solo en el navegador de quien edita; nunca se escribe en el repositorio.
+(function () {
+  'use strict';
+  var REPO = 'jobmontecinos1/SEGUIMIENTO-PLADECO', ARCHIVO = 'datos.js', K = 'tablero_clave_' + REPO;
+  var URL_API = 'https://api.github.com/repos/' + REPO + '/contents/' + ARCHIVO;
+  var T = window.TABLERO, $ = function (id) { return document.getElementById(id); }, clave = '', actual = null;
+
+  function leerClave() { try { return sessionStorage.getItem(K) || localStorage.getItem(K) || ''; } catch (e) { return ''; } }
+  function guardarClave(v, siempre) { try { sessionStorage.setItem(K, v); if (siempre) localStorage.setItem(K, v); } catch (e) {} }
+  function olvidar() { clave = ''; try { sessionStorage.removeItem(K); localStorage.removeItem(K); } catch (e) {} modo(false); }
+  function modo(si) { T.puedeEditar = si; $('modo').textContent = si ? 'Salir de edición' : 'Editar metas'; T.pintar(); }
+  function aviso(id, t) { $(id).textContent = t || ''; $(id).hidden = !t; }
+  function listo(t) { $('listo').textContent = t; $('listo').hidden = false; clearTimeout(listo.t); listo.t = setTimeout(function () { $('listo').hidden = true; }, 7000); }
+
+  function aTexto(b64) { return new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), function (c) { return c.charCodeAt(0); })); }
+  function aB64(t) { var b = new TextEncoder().encode(t), s = ''; for (var i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); }
+
+  async function api(op) {
+    var r;
+    try {
+      r = await fetch(URL_API + (op ? '' : '?t=' + Date.now()), Object.assign({ cache: 'no-store', headers: { Authorization: 'Bearer ' + clave, Accept: 'application/vnd.github+json' } }, op));
+    } catch (e) { throw new Error('No hay conexión con GitHub. Revise su internet e intente de nuevo.'); }
+    if (r.ok) return r.json();
+    var e = new Error(r.status === 401 ? 'GitHub no reconoce la clave. Puede estar mal copiada o vencida.' :
+      r.status === 403 || (r.status === 404 && op) ? 'La clave no tiene permiso para guardar. Debe tener Contents: Read and write en este repositorio.' :
+      r.status === 404 ? 'La clave no da acceso al repositorio, o datos.js no está en la raíz.' :
+      'GitHub respondió con un error (' + r.status + '). Intente de nuevo.');
+    e.estado = r.status; throw e;
+  }
+  async function bajar() {
+    var r = await api(), t = aTexto(r.content), i = t.indexOf('window.DATOS'), a = t.indexOf('{', i), b = t.lastIndexOf('}'), d;
+    try { d = JSON.parse(t.slice(a, b + 1)); } catch (e) { throw new Error('datos.js tiene un error de escritura. Corríjalo en GitHub antes de editar aquí.'); }
+    return { sha: r.sha, cabeza: t.slice(0, i), datos: d };
+  }
+  function hoy() { var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+
+  async function guardar(codigo, cambios, resumen) {
+    for (var n = 0; n < 3; n++) {
+      var x = await bajar(), m = x.datos.metas.filter(function (y) { return y.codigo === codigo; })[0];
+      if (!m) throw new Error('La meta ' + codigo + ' ya no está en datos.js.');
+      Object.assign(m, cambios, { actualizado: hoy() }); x.datos.corte = hoy();
+      try {
+        await api({ method: 'PUT', body: JSON.stringify({ message: codigo + ': ' + resumen, sha: x.sha, content: aB64(x.cabeza + 'window.DATOS = ' + JSON.stringify(x.datos, null, 2) + ';\n') }) });
+        return x.datos;
+      } catch (e) { if (e.estado !== 409 || n === 2) throw e; }
+    }
+  }
+
+  async function conectar(v, siempre) {
+    clave = v; var x = await bajar(); guardarClave(v, siempre); T.puedeEditar = true; $('modo').textContent = 'Salir de edición'; T.pintar(x.datos);
+  }
+
+  $('modo').onclick = function () {
+    if (T.puedeEditar) { olvidar(); return; }
+    aviso('c-e'); $('c-k').value = ''; $('conectar').showModal();
+  };
+  $('c-f').onsubmit = async function (e) {
+    e.preventDefault(); aviso('c-e'); $('c-s').disabled = true;
+    try { await conectar($('c-k').value.trim(), $('c-r').checked); $('c-k').value = ''; $('conectar').close(); listo('Edición activada. Use “Actualizar” en cada meta.'); }
+    catch (x) { clave = ''; aviso('c-e', x.message); }
+    $('c-s').disabled = false;
+  };
+
+  var CAMPOS = { semaforo: ['e-sem', 'semáforo'], etapa: ['e-eta', 'etapa'], avance: ['e-ava', 'avance'], proximo: ['e-pro', 'próximo paso'], fecha_proximo: ['e-fec', 'fecha del próximo paso'] };
+  T.editar = function (m) {
+    actual = m; $('e-t').textContent = m.codigo + ' ' + m.medida; aviso('e-e');
+    Object.keys(CAMPOS).forEach(function (k) { $(CAMPOS[k][0]).value = m[k] || ''; });
+    if (!$('e-sem').value) $('e-sem').value = 'En plazo';
+    $('e-val').checked = m.semaforo_validado !== false;
+    $('e-n').hidden = m.fecha_inicio <= hoy(); $('e-n').textContent = 'Se muestra “Por iniciar” hasta el ' + T.fecha(m.fecha_inicio) + ', su inicio previsto.';
+    $('editor').showModal();
+  };
+  $('e-f').onsubmit = async function (e) {
+    e.preventDefault(); aviso('e-e');
+    var c = {}, r = [];
+    Object.keys(CAMPOS).forEach(function (k) { var v = $(CAMPOS[k][0]).value.trim(); if (v !== (actual[k] || '')) { c[k] = v; r.push(CAMPOS[k][1]); } });
+    if ($('e-val').checked !== (actual.semaforo_validado !== false)) { c.semaforo_validado = $('e-val').checked; r.push('validación'); }
+    if (!r.length) { aviso('e-e', 'No hay cambios para guardar.'); return; }
+    $('e-s').disabled = true; $('e-s').textContent = 'Guardando…';
+    try { var d = await guardar(actual.codigo, c, 'actualiza ' + r.join(', ')); $('editor').close(); T.pintar(d); listo(actual.codigo + ' guardada. El sitio público se actualiza en unos minutos.'); }
+    catch (x) { aviso('e-e', x.message); }
+    $('e-s').disabled = false; $('e-s').textContent = 'Guardar';
+  };
+  document.querySelectorAll('[data-cerrar]').forEach(function (b) { b.onclick = function () { b.closest('dialog').close(); }; });
+
+  var previa = leerClave();
+  if (previa) conectar(previa, false).catch(function (x) { if (x.estado === 401) olvidar(); else clave = ''; listo(x.message); });
+})();
+</script>
+</body>
+</html>
